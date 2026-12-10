@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a(n)$ be the OEIS A258899 sequence with $a(0)=1$",
+      "id": "initial-value",
+      "lean_fragment": "def balaA258899 (n : ℕ) : ℕ :=\n  if n = 0 then 1 else",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each integer $n\\ge 1$,\n\n$$a(n)=\\sum_{d\\mid n}2^d\\frac{n!}{d!\\,(n/d)!}.$$",
+      "id": "positive-index-divisor-sum",
+      "lean_fragment": "if n = 0 then 1 else\n    ∑ d ∈ n.divisors, 2 ^ d * (n.factorial / (d.factorial * (n / d).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum is over the positive divisors $d$ of $n$.",
+      "id": "positive-divisors",
+      "lean_fragment": "∑ d ∈ n.divisors, 2 ^ d * (n.factorial / (d.factorial * (n / d).factorial))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that for every positive integer $k$",
+      "id": "positive-modulus",
+      "lean_fragment": "∀ k : ℕ, 0 < k →\n    ∃ N : ℕ, ∃ T : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist integers $N\\ge 0$ and $T\\ge 1$ with $T\\mid\\varphi(k)$",
+      "id": "onset-and-period",
+      "lean_fragment": "∃ N : ℕ, ∃ T : ℕ, 0 < T ∧ T ∣ Nat.totient k ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that for every integer $n\\ge N$,\n\n$$a(n+T)\\equiv a(n)\\pmod{k}.$$",
+      "id": "tail-congruence",
+      "lean_fragment": "∀ n : ℕ, N ≤ n → Nat.ModEq k (balaA258899 (n + T)) (balaA258899 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The function $\\varphi$ is Euler’s totient function.",
+      "id": "euler-totient",
+      "lean_fragment": "0 < T ∧ T ∣ Nat.totient k ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4e290b7c762b1599db39ebe97c1c4de45c8fbe48",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target defines A258899 at zero and at positive indices, then asserts an eventual positive period dividing the Euler totient of each positive modulus.",
+      "credit": "Peter Bala posed the conjecture in OEIS A258899 on 3 August 2025 and supplied the divisor formula on 4 August 2025. The first conjunct of the cited TrureTuring theorem provides the formal proof.",
+      "motivation": "The conjecture asks how the residues of a weighted divisor-factorial sum repeat for each positive modulus.",
+      "statement": "Let $a(n)$ be the OEIS A258899 sequence with $a(0)=1$ and, for each integer $n\\ge 1$,\n\n$$a(n)=\\sum_{d\\mid n}2^d\\frac{n!}{d!\\,(n/d)!}.$$\n\nProve that for every positive integer $k$ there exist integers $N\\ge 0$ and $T\\ge 1$ with $T\\mid\\varphi(k)$ such that for every integer $n\\ge N$,\n\n$$a(n+T)\\equiv a(n)\\pmod{k}.$$",
+      "title": "Bala’s totient-period conjecture for OEIS A258899"
+    },
+    "zh": {
+      "contribution": "冻结目标给出 A258899 的零号项和正下标约数和，并陈述每个正模数下存在整除该模数欧拉函数值的最终正周期。",
+      "credit": "Peter Bala 于 2025 年 8 月 3 日在 OEIS A258899 提出猜想，并于次日给出约数和公式。固定 TrureTuring 定理的第一项给出了完整形式化证明。",
+      "motivation": "该猜想询问加权约数阶乘和数列在每个正模数下的余数何时开始周期重复。",
+      "statement": "设 $a(n)$ 为 OEIS 数列 A258899，其中 $a(0)=1$，且对每个整数 $n\\ge 1$，\n\n$$a(n)=\\sum_{d\\mid n}2^d\\frac{n!}{d!\\,(n/d)!}.$$\n\n证明对每个正整数 $k$，存在整数 $N\\ge 0$ 和 $T\\ge 1$，满足 $T\\mid\\varphi(k)$，并且对每个整数 $n\\ge N$ 都有\n\n$$a(n+T)\\equiv a(n)\\pmod{k}.$$",
+      "title": "Bala 关于 OEIS A258899 的欧拉函数周期猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-095737-BCC1-bala-a258899-totient-period",
+  "review_scope": {
+    "boundary_cases": "The offset fixes a(0) = 1. At n = 1 the sole divisor gives a(1) = 2. Modulus one is admitted, and the tail condition includes its onset n = N.",
+    "correspondence": {
+      "conclusion": "For each positive k, there are a natural onset N and positive period T dividing Nat.totient k, with congruence of a(n + T) and a(n) modulo k for every n at least N.",
+      "correspondence": "The English manuscript and numbered Chinese text give the same index bounds, factorial arguments, weight, divisibility direction and congruence as the frozen Lean proposition.",
+      "definitions": "The source offset and first term fix a(0) = 1. At positive indices the target takes the sum over positive divisors with weight 2 raised to the divisor and the stated factorial ratio.",
+      "hypotheses": "The modulus ranges over the positive integers. The finite formula is used at positive indices, and the period condition is required at all indices from the chosen natural onset onward.",
+      "reviewer": "site-review-3-ooFSXbHYMnBzajsMyKh_1ZD9ioNgPHWT1GSbBG9Go",
+      "scope": "The target covers Peter Bala’s A258899 conjecture with its full modulus domain. The separately indexed A258903 conjecture has an additional weight and a separate upstream conjunct.",
+      "source_statement": "OEIS A258899 COMMENTS, 3 August 2025, gives eventual periodicity for each positive modulus with a period dividing its totient. FORMULA, 4 August 2025, supplies the divisor sum."
+    },
+    "dependencies": "The target imports Mathlib for the natural divisor finset, factorial, division, totient and congruence. The proof contribution separately imports the pinned TrureTuring declaration.",
+    "domains": "The sequence and its indices are natural. A positive natural modulus and period encode positive integers, and natural typing implements the nonnegative onset.",
+    "nonvacuity": "The modulus domain contains one. Every positive index has the divisor one, and the tail contains its onset for any choice of natural onset.",
+    "preparer": "site-publication-4e290b7c762b1599db39ebe97c1c4de45c8fbe48",
+    "reviewer": "site-review-3-ooFSXbHYMnBzajsMyKh_1ZD9ioNgPHWT1GSbBG9Go",
+    "source_sha256": "c1d20d7744ae795ad2b0f2490be64d3b0a7065096449349199358030c7242056",
+    "target_digest": "03c148c67cbb8b8c6c7065e53fc92bf63190f907ac469acf9d46b758abcdd01e"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A258899, COMMENTS, the conjecture signed Peter Bala on 3 August 2025. FORMULA, the divisor sum signed Peter Bala on 4 August 2025. OFFSET and the first displayed term give a(0) = 1.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala posed the A258899 conjecture in the dated OEIS comment. The first conjunct of the cited TrureTuring theorem proves the full conjecture for every positive modulus.",
+    "revision": "4e290b7c762b1599db39ebe97c1c4de45c8fbe48",
+    "sha256": "c1d20d7744ae795ad2b0f2490be64d3b0a7065096449349199358030c7242056"
+  },
+  "source_digest": "c1d20d7744ae795ad2b0f2490be64d3b0a7065096449349199358030c7242056",
+  "sources": {
+    "README.md": {
+      "sha256": "c1d20d7744ae795ad2b0f2490be64d3b0a7065096449349199358030c7242056"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- OEIS A258899 with its value at index zero and its divisor sum. -/\ndef balaA258899 (n : ℕ) : ℕ :=\n  if n = 0 then 1 else\n    ∑ d ∈ n.divisors, 2 ^ d * (n.factorial / (d.factorial * (n / d).factorial))\n\n/-- Bala's conjecture on the eventual period modulo each positive modulus. -/\ndef wishpool_target_prop : Prop :=\n  ∀ k : ℕ, 0 < k →\n    ∃ N : ℕ, ∃ T : ℕ, 0 < T ∧ T ∣ Nat.totient k ∧\n      ∀ n : ℕ, N ≤ n → Nat.ModEq k (balaA258899 (n + T)) (balaA258899 n)\n",
+    "state": "preparing",
+    "target_digest": "03c148c67cbb8b8c6c7065e53fc92bf63190f907ac469acf9d46b758abcdd01e"
+  },
+  "target_id": "proposition"
+}

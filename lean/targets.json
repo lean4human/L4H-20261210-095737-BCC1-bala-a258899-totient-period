@@ -24,6 +24,30 @@
           "value": "该猜想用欧拉函数值 $\\varphi(k)$ 刻画加权约数和数列在每个正模数 $k$ 下的最终周期上界。"
         }
       },
+      "review": {
+        "boundary_cases": "The offset fixes a(0) = 1. At n = 1 the sole divisor gives a(1) = 2. Modulus one is admitted, and the tail condition includes its onset n = N.",
+        "correspondence": {
+          "conclusion": "For each positive k, there are a natural onset N and positive period T dividing Nat.totient k, with congruence of a(n + T) and a(n) modulo k for every n at least N.",
+          "correspondence": "The English manuscript and numbered Chinese text give the same index bounds, factorial arguments, weight, divisibility direction and congruence as the frozen Lean proposition.",
+          "definitions": "The source offset and first term fix a(0) = 1. At positive indices the target takes the sum over positive divisors with weight 2 raised to the divisor and the stated factorial ratio.",
+          "hypotheses": "The modulus ranges over the positive integers. The finite formula is used at positive indices, and the period condition is required at all indices from the chosen natural onset onward.",
+          "reviewer": "site-review-3-ooFSXbHYMnBzajsMyKh_1ZD9ioNgPHWT1GSbBG9Go",
+          "scope": "The target covers Peter Bala’s A258899 conjecture with its full modulus domain. The separately indexed A258903 conjecture has an additional weight and a separate upstream conjunct.",
+          "source_statement": "OEIS A258899 COMMENTS, 3 August 2025, gives eventual periodicity for each positive modulus with a period dividing its totient. FORMULA, 4 August 2025, supplies the divisor sum."
+        },
+        "dependencies": "The target imports Mathlib for the natural divisor finset, factorial, division, totient and congruence. The proof contribution separately imports the pinned TrureTuring declaration.",
+        "domains": "The sequence and its indices are natural. A positive natural modulus and period encode positive integers, and natural typing implements the nonnegative onset.",
+        "evidence": {
+          "audit_sha256": "835786597d92690750354667c785025b8988ea622386b4e791a99e057cf7a158",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9a7c7a3b663d19dee1082d0f09a601e952f3e28849a33dd334315f6de3233956"
+        },
+        "nonvacuity": "The modulus domain contains one. Every positive index has the divisor one, and the tail contains its onset for any choice of natural onset.",
+        "preparer": "site-publication-4e290b7c762b1599db39ebe97c1c4de45c8fbe48",
+        "reviewer": "site-review-3-ooFSXbHYMnBzajsMyKh_1ZD9ioNgPHWT1GSbBG9Go",
+        "source_sha256": "c1d20d7744ae795ad2b0f2490be64d3b0a7065096449349199358030c7242056",
+        "target_digest": "03c148c67cbb8b8c6c7065e53fc92bf63190f907ac469acf9d46b758abcdd01e"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "4e290b7c762b1599db39ebe97c1c4de45c8fbe48",
         "sha256": "c1d20d7744ae795ad2b0f2490be64d3b0a7065096449349199358030c7242056"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "03c148c67cbb8b8c6c7065e53fc92bf63190f907ac469acf9d46b758abcdd01e"
     }
   }
