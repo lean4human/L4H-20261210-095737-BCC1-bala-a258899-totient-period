@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At index zero the definition takes the first branch, which gives the intended value directly.",
+      "clause": "initial-value",
+      "conclusion": "The first branch assigns 1 at index zero, as in the source and the frozen manuscript.",
+      "definitions": "The natural-valued definition selects its first branch precisely when the index equals zero.",
+      "dependencies": "The initial value uses natural numbers, equality and a conditional in the fixed Mathlib target.",
+      "hypotheses": "The OFFSET begins at zero and the first displayed term is 1. The Maple entry also gives the explicit zero branch.",
+      "nonvacuity": "Zero belongs to the index domain and therefore the branch is exercised by an actual sequence term.",
+      "quantifiers": "The sequence is defined on all natural indices, and this clause singles out index zero.",
+      "scope_and_credit": "The clause identifies OEIS A258899 as the sequence in Peter Bala’s conjecture. The first listed term and offset supply the initial value.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 1 there is just one divisor, and the summand gives 2. Index zero uses its own initial-value clause.",
+      "clause": "positive-index-divisor-sum",
+      "conclusion": "The frozen finite sum has the same weight and the same factorial quotient as Bala’s displayed formula. Lean’s natural division therefore gives the mathematical quotient.",
+      "definitions": "The summand uses exponent d and a factorial quotient with denominator d! times (n/d)!. Divisibility makes n/d exact.",
+      "dependencies": "Mathlib supplies natural factorial, natural division, natural divisors and the finite-sum notation opened by Finset.",
+      "hypotheses": "For a summation index d, write n = d e with d and e positive. If either factor is one, the denominator equals n!. Otherwise d + e ≤ n, so the factorial quotient is integral by the multinomial coefficient formula.",
+      "nonvacuity": "Each positive n has a finite, nonempty divisor set containing 1, and the denominator of each factorial quotient is positive.",
+      "quantifiers": "The divisor formula holds at every integer index at least one, which is exactly the positive part of the natural index domain.",
+      "scope_and_credit": "The 4 August 2025 FORMULA entry signed by Peter Bala supplies the A258899 sum and fixes its exponent and factorial arguments.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When n = 1 the divisors 1 and n coincide and the finite set contributes one term.",
+      "clause": "positive-divisors",
+      "conclusion": "The finset enumerates each allowed divisor once, implementing the manuscript’s indexing convention.",
+      "definitions": "For positive n, the Mathlib finset n.divisors consists of the positive natural divisors of n.",
+      "dependencies": "The target uses Mathlib’s canonical natural-number divisor finset and ordinary finite summation.",
+      "hypotheses": "The surrounding formula assumes n at least one and includes an index d exactly when d divides n.",
+      "nonvacuity": "For every positive n, membership of 1 ensures there is an actual summation index.",
+      "quantifiers": "At each positive n the finite sum ranges over every positive divisor d of that same n.",
+      "scope_and_credit": "Bala’s FORMULA subscript names the divisors of n, and the Maple entry uses the same divisors convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Modulus one satisfies the strict positivity hypothesis, and modulus zero lies outside the stated domain.",
+      "clause": "positive-modulus",
+      "conclusion": "Each eligible k requires its own witnesses and subsequent tail congruence, with the modulus fixed for that tail.",
+      "definitions": "A positive integer modulus is encoded by a natural number together with the strict inequality 0 < k.",
+      "dependencies": "The target uses the natural order from Mathlib, with the modular comparison expressed by Nat.ModEq.",
+      "hypotheses": "The original comment requires a positive modulus k. The manuscript and Lean impose exactly that domain.",
+      "nonvacuity": "The positivity hypothesis is inhabited at k = 1 and all subsequent natural moduli.",
+      "quantifiers": "The modulus k is universally quantified before the existential choices of the onset N and period T.",
+      "scope_and_credit": "The universal positive-modulus condition comes from Peter Bala’s 3 August 2025 COMMENTS conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "An onset of zero is available when the congruence holds from the beginning. For k = 1, the divisibility condition forces T = 1.",
+      "clause": "onset-and-period",
+      "conclusion": "The Lean divisibility places T on the divisor side of Nat.totient k. This is the divisibility direction of the OEIS conjecture.",
+      "definitions": "Natural typing enforces N ≥ 0, strict positivity on T enforces T ≥ 1, and Nat.totient gives φ(k).",
+      "dependencies": "Mathlib’s Nat.totient and natural divisibility express the condition. The pinned proof supplies valid witnesses for the original modulus domain.",
+      "hypotheses": "The only input condition on the chosen modulus is k > 0. Positivity and divisibility are obligations on the period witness.",
+      "nonvacuity": "For a positive modulus φ(k) is positive, so T = φ(k) can meet the witness conditions. The tail clause still requires periodicity for all eligible indices.",
+      "quantifiers": "After k is fixed, N and T are chosen existentially before the universal quantifier on the tail index.",
+      "scope_and_credit": "The witnesses unpack the original eventual-period claim. The source illustrates k = 11, and the theorem assertion ranges over all positive moduli.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = N the hypothesis holds by reflexivity. At modulus one every natural sequence term has the same residue.",
+      "clause": "tail-congruence",
+      "conclusion": "The modular equality at every eligible index is precisely the period property from the source comment.",
+      "definitions": "Nat.ModEq k compares the residues of the sequence terms at the shifted index n + T and at the original index n.",
+      "dependencies": "The frozen target uses natural addition, order, the defined A258899 sequence and Mathlib’s Nat.ModEq.",
+      "hypotheses": "The inequality N ≤ n is the only eligibility condition on tail indices. Since N is natural, it also enforces nonnegative indices.",
+      "nonvacuity": "Every natural onset N admits the index N and arbitrarily large indices, so the tail condition tests actual terms.",
+      "quantifiers": "The index n ranges universally after fixing k and choosing both N and T, so the witnesses work uniformly on the tail.",
+      "scope_and_credit": "Bala’s comment asks for eventual periodicity of A258899. The first conjunct of the pinned TrureTuring result proves that entire assertion.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The case k = 1 is meaningful since Euler’s totient at one equals one.",
+      "clause": "euler-totient",
+      "conclusion": "The value φ(k) is the dividend in the period condition T ∣ φ(k), in agreement with the source.",
+      "definitions": "Nat.totient is the natural-valued Euler totient function denoted by phi in the OEIS comment and by φ in the manuscript.",
+      "dependencies": "The target uses Mathlib’s existing Nat.totient on natural numbers without an additional sequence-specific definition.",
+      "hypotheses": "The modulus is positive, so the totient in this obligation is evaluated on the positive integers.",
+      "nonvacuity": "The function is defined at every allowed modulus, with positive value throughout that domain.",
+      "quantifiers": "The totient is evaluated at the same universally quantified modulus k throughout its tail assertion.",
+      "scope_and_credit": "The notation phi(k) and the example phi(11) = 10 come from the dated A258899 COMMENTS entry by Bala.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9a7c7a3b663d19dee1082d0f09a601e952f3e28849a33dd334315f6de3233956",
+  "repository": "lean4human/L4H-20261210-095737-BCC1-bala-a258899-totient-period",
+  "reviewer_operation": "site-review-3-ooFSXbHYMnBzajsMyKh_1ZD9ioNgPHWT1GSbBG9Go",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The complete numbered A258899 assertion is supplied by the COMMENTS conjecture, the FORMULA divisor sum, and OFFSET together with the first term. The seven anchored clauses cover the zero term, positive-index expression, positive divisors, positive modulus, onset and period witnesses with the correct divisibility direction, all tail congruences, and Euler’s totient. The modulus-11 computation illustrates the conjecture. It contributes no assumption to the claim. The separately cited A258903 conjecture uses a distinct sequence.",
+  "source_digest": "c1d20d7744ae795ad2b0f2490be64d3b0a7065096449349199358030c7242056",
+  "target_id": "proposition"
+}
